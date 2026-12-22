@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>空と海の地図（公開版・試作）</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>html,body,#m{height:100%;margin:0}#i{position:absolute;z-index:1000;top:8px;left:50px;background:#fffd;padding:6px 10px;border-radius:6px;font:13px sans-serif}
+#c{position:absolute;z-index:1000;bottom:0;right:0;background:#fffe;padding:3px 8px;font:11px sans-serif}</style></head>
+<body><div id="m"></div><div id="i">空と海の地図（試作・非営利）<br><span id="s">読み込み中…</span></div>
+<div id="c">地図：<a href="https://maps.gsi.go.jp/development/ichiran.html">国土地理院</a> ／ 飛行機：<a href="https://adsb.lol">adsb.lol</a>（ODbL） ／ 波：気象庁ホームページ（加工して作成）※波は準備中</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+var m=L.map('m').setView([35.0,136.8],7);
+L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png',{maxZoom:18,attribution:'地理院タイル'}).addTo(m);
+var g=L.layerGroup().addTo(m);
+async function up(){try{var c=m.getCenter();
+var r=await fetch('https://api.adsb.lol/v2/point/'+c.lat.toFixed(2)+'/'+c.lng.toFixed(2)+'/100');
+var j=await r.json();g.clearLayers();
+(j.ac||[]).forEach(function(a){if(a.lat==null)return;
+L.circleMarker([a.lat,a.lon],{radius:4,color:'#c33'}).bindPopup((a.flight||a.r||'?')+' '+(a.t||'')).addTo(g)});
+document.getElementById('s').textContent='飛行機 '+(j.ac||[]).length+'機 ／ '+new Date().toLocaleTimeString('ja-JP')}
+catch(e){document.getElementById('s').textContent='飛行機データを取得できません'}}
+up();setInterval(up,60000);m.on('moveend',up);
+</script></body></html>
