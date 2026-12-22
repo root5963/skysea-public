@@ -1,10 +1,9 @@
 name: update-and-deploy
+# 自動実行は一時停止中。Pagesの設定後に下の2行のコメントを外して戻す。
 on:
-  schedule:
-    - cron: "*/5 * * * *"
   workflow_dispatch:
-  push:
-    branches: [main]
+#  schedule:
+#    - cron: "*/5 * * * *"
 permissions:
   contents: read
   pages: write
