@@ -9,15 +9,16 @@
 <div id="c">地図：<a href="https://maps.gsi.go.jp/development/ichiran.html">国土地理院</a> ／ 飛行機：<a href="https://adsb.lol">adsb.lol</a>（ODbL） ／ 波：気象庁ホームページ（加工して作成）※波は準備中</div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
-var m=L.map('m').setView([35.0,136.8],7);
+var m=L.map('m').setView([35.2,136.9],6);
 L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png',{maxZoom:18,attribution:'地理院タイル'}).addTo(m);
 var g=L.layerGroup().addTo(m);
-async function up(){try{var c=m.getCenter();
-var r=await fetch('https://api.adsb.lol/v2/point/'+c.lat.toFixed(2)+'/'+c.lng.toFixed(2)+'/100');
-var j=await r.json();g.clearLayers();
-(j.ac||[]).forEach(function(a){if(a.lat==null)return;
-L.circleMarker([a.lat,a.lon],{radius:4,color:'#c33'}).bindPopup((a.flight||a.r||'?')+' '+(a.t||'')).addTo(g)});
-document.getElementById('s').textContent='飛行機 '+(j.ac||[]).length+'機 ／ '+new Date().toLocaleTimeString('ja-JP')}
+async function up(){try{
+var r=await fetch('aircraft.json?'+Date.now());var j=await r.json();g.clearLayers();
+j.ac.forEach(function(a){
+var ic=L.divIcon({className:'',html:'<div style="transform:rotate('+(a.trk||0)+'deg);font-size:16px;color:#c33;line-height:16px">✈</div>',iconSize:[16,16]});
+L.marker([a.lat,a.lon],{icon:ic}).bindPopup((a.f||'?')+' '+a.t+'<br>高度 '+a.alt+' ft').addTo(g)});
+var min=j.time?Math.round((Date.now()/1000-j.time)/60):null;
+document.getElementById('s').textContent=j.time?('飛行機 '+j.ac.length+'機 ／ '+min+'分前のデータ'):'データ準備中'}
 catch(e){document.getElementById('s').textContent='飛行機データを取得できません'}}
-up();setInterval(up,60000);m.on('moveend',up);
+up();setInterval(up,60000);
 </script></body></html>
