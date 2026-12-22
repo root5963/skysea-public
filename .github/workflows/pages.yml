@@ -23,6 +23,7 @@ jobs:
         run: |
           mkdir -p _site
           cp index.html _site/
+          cp -r vendor _site/
           python3 scripts/fetch.py _site/aircraft.json
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
