@@ -2,12 +2,12 @@
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>空と海の地図（公開版・試作）</title>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <style>html,body,#m{height:100%;margin:0}#i{position:absolute;z-index:1000;top:8px;left:50px;background:#fffd;padding:6px 10px;border-radius:6px;font:13px sans-serif}
 #c{position:absolute;z-index:1000;bottom:0;right:0;background:#fffe;padding:3px 8px;font:11px sans-serif}</style></head>
 <body><div id="m"></div><div id="i">空と海の地図（試作・非営利）<br><span id="s">読み込み中…</span></div>
 <div id="c">地図：<a href="https://maps.gsi.go.jp/development/ichiran.html">国土地理院</a> ／ 飛行機：<a href="https://adsb.lol">adsb.lol</a>（ODbL） ／ 波：気象庁ホームページ（加工して作成）※波は準備中</div>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="vendor/leaflet/leaflet.js"></script>
 <script>
 var m=L.map('m').setView([35.2,136.9],6);
 L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png',{maxZoom:18,attribution:'地理院タイル'}).addTo(m);
